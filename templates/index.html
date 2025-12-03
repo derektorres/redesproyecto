@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat online</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <header class="chat-header">
+            <h2>CHAT</h2>
+        </header>
+        
+        <div id="chat-box" class="chat-area">
+            <div class="info-msg">Conectando...</div>
+        </div>
+
+        <div class="controls-area">
+            <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="subirImagen()">
+            
+            <button class="btn-camara" onclick="document.getElementById('fileInput').click()">
+                Foto
+            </button>
+            
+            <input type="text" id="mensajeInput" class="input-msg" placeholder="Escribe un mensaje..." onkeypress="handleEnter(event)">
+            
+            <button class="btn-send" onclick="enviarTexto()">Enviar</button>
+            
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
